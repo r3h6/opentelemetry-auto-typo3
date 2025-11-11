@@ -29,7 +29,7 @@ class OtelWriter extends \TYPO3\CMS\Core\Log\Writer\AbstractWriter
             ->setBody($record->getMessage());
 
         foreach ($record->getData() as $key => $value) {
-            $logRecord->setAttribute($key, $value);
+            $logRecord->setAttribute((string)$key, $value);
         }
 
         return $logRecord;
