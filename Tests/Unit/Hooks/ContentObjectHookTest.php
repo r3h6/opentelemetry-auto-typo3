@@ -24,4 +24,13 @@ class ContentObjectHookTest extends AbstractTestCase
         self::assertSame(get_class($subject) . '::cObjGetSingle', $span->getName());
         $this->assertAttributeSubset($expected, $span->getAttributes()->toArray());
     }
+
+    #[Test]
+    public function typoScriptKeyIsRecorded(): void
+    {
+        $subject = self::createStub(ContentObjectRenderer::class);
+        $subject->cObjGetSingle('TEXT', [], 'lib.example');
+        $span = $this->storage->offsetGet(0);
+        $this->assertAttributeSubset(['cObj.key' => 'lib.example'], $span->getAttributes()->toArray());
+    }
 }
