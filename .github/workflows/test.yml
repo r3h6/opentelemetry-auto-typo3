@@ -22,6 +22,10 @@ jobs:
           - { TYPO3: '13.4' , PHP: '8.2'}
           - { TYPO3: '13.4' , PHP: '8.3'}
           - { TYPO3: '13.4' , PHP: '8.4'}
+          - { TYPO3: '14.3' , PHP: '8.2'}
+          - { TYPO3: '14.3' , PHP: '8.3'}
+          - { TYPO3: '14.3' , PHP: '8.4'}
+          - { TYPO3: '14.3' , PHP: '8.5'}
 
     steps:
       - name: Checkout code
@@ -35,7 +39,21 @@ jobs:
           coverage: none
 
       - name: Install dependencies
+        env:
+          # Every public 12.4 release is advisory-flagged; the fix is ELTS-only and not on Packagist.
+          # 13.4 and 14.3 still resolve to a patched release with blocking left on.
+          COMPOSER_POLICY_ADVISORIES_BLOCK: ${{ matrix.env.TYPO3 == '12.4' && '0' || '1' }}
         run: composer update --with "typo3/cms-core:^${{matrix.env.TYPO3}}"
+
+      - name: Assert installed TYPO3 core version
+        env:
+          EXPECTED_TYPO3: ${{ matrix.env.TYPO3 }}
+        run: |
+          installed=$(composer show --format=json typo3/cms-core | php -r '$package = json_decode(stream_get_contents(STDIN), true); echo ltrim($package["versions"][0] ?? "", "v");')
+          case "$installed" in
+            "${EXPECTED_TYPO3}."*) echo "typo3/cms-core ${installed}" ;;
+            *) echo "Expected typo3/cms-core ${EXPECTED_TYPO3}.x, installed ${installed}"; exit 1 ;;
+          esac
 
       - name: Run tests
         run: composer ci:tests:unit

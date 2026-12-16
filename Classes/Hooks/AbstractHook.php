@@ -22,6 +22,9 @@ abstract class AbstractHook
 
     abstract protected function instrument(): void;
 
+    /**
+     * @param array<non-empty-string, array<mixed>|bool|float|int|string|null> $attributes
+     */
     final protected function endSpan(?\Throwable $exception, array $attributes = []): void
     {
         $scope = Context::storage()->scope();

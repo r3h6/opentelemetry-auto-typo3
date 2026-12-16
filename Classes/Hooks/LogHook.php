@@ -21,7 +21,10 @@ final class LogHook
         }
     }
 
-    private static function configure(array &$configuration)
+    /**
+     * @param array<int|string, mixed> $configuration
+     */
+    private static function configure(array &$configuration): void
     {
         foreach ($configuration as $key => &$value) {
             if (is_array($value)) {
