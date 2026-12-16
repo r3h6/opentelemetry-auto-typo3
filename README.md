@@ -26,4 +26,4 @@ OTEL_PHP_DISABLED_INSTRUMENTATIONS=typo3
 
 Events: `open-telemetry/opentelemetry-auto-psr14`
 
-Database: `r3h6/opentelemetry-auto-doctrine-dbal`
+Database: `open-telemetry/opentelemetry-auto-doctrine`

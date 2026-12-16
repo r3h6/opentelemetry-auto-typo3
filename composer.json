@@ -29,7 +29,7 @@
     },
     "suggest": {
         "open-telemetry/opentelemetry-auto-psr14": "Auto instrumentation for events",
-        "r3h6/opentelemetry-auto-doctrine-dbal": "Auto instrumentation for database operations"
+        "open-telemetry/opentelemetry-auto-doctrine": "Auto instrumentation for database operations"
     },
     "autoload": {
         "psr-4": {
