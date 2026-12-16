@@ -17,11 +17,11 @@ class ContentObjectHookTest extends AbstractTestCase
             'cObj.key' => '__',
             'cObj.content' => 'content',
         ];
-        $subject = self::createMock(ContentObjectRenderer::class);
+        $subject = self::createStub(ContentObjectRenderer::class);
         $subject->method('cObjGetSingle')->willReturn('content');
         $subject->cObjGetSingle('TEXT', ['value' => 'content']);
         $span = $this->storage->offsetGet(0);
         self::assertSame(get_class($subject) . '::cObjGetSingle', $span->getName());
-        self::assertArraySubset($expected, $span->getAttributes()->toArray());
+        $this->assertAttributeSubset($expected, $span->getAttributes()->toArray());
     }
 }

@@ -24,13 +24,14 @@ class LogWriterTest extends AbstractTestCase
         $data = ['solutionCode' => 42];
         $record = new LogRecord('system.core', $level, $message, $data);
 
-        $loggerMock = $this->createMock(LoggerInterface::class);
-        $providerMock = $this->createMock(LoggerProviderInterface::class);
-        $providerMock->method('getLogger')->willReturn($loggerMock);
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects(self::once())->method('emit');
+        $provider = $this->createStub(LoggerProviderInterface::class);
+        $provider->method('getLogger')->willReturn($logger);
 
-        GeneralUtility::addInstance(LoggerProviderInterface::class, $providerMock);
+        GeneralUtility::addInstance(LoggerProviderInterface::class, $provider);
 
-        $writer->writeLog($record);
+        self::assertSame($writer, $writer->writeLog($record));
     }
 
     #[Test]
@@ -43,16 +44,17 @@ class LogWriterTest extends AbstractTestCase
         $data = [42];
         $record = new LogRecord('system.core', $level, $message, $data);
 
-        $loggerMock = $this->createMock(LoggerInterface::class);
-        $providerMock = $this->createMock(LoggerProviderInterface::class);
-        $providerMock->method('getLogger')->willReturn($loggerMock);
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects(self::once())->method('emit');
+        $provider = $this->createStub(LoggerProviderInterface::class);
+        $provider->method('getLogger')->willReturn($logger);
 
-        GeneralUtility::addInstance(LoggerProviderInterface::class, $providerMock);
+        GeneralUtility::addInstance(LoggerProviderInterface::class, $provider);
 
         // failed with
         // TypeError: OpenTelemetry\API\Logs\LogRecord::setAttribute():
         // Argument #1 ($name) must be of type string, int given, called in /src/Classes/Log/Writer/OtelWriter.php on line 32
         // before casting $key to string in OtelWriter.php private function convertRecord
-        $writer->writeLog($record);
+        self::assertSame($writer, $writer->writeLog($record));
     }
 }
