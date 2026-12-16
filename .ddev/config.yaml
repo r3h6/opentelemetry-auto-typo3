@@ -13,12 +13,14 @@ webimage_extra_packages: ['php${DDEV_PHP_VERSION}-opentelemetry']
 use_dns_when_possible: true
 composer_version: "2"
 web_environment:
-    - TYPO3_CONTEXT=Development
-    # - OTEL_PHP_LOG_DESTINATION=psr3
-    # - OTEL_LOG_LEVEL=debug
-    - OTEL_PHP_AUTOLOAD_ENABLED=true
     - OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
-    - OTEL_EXPORTER_OTLP_ENDPOINT=http://seq/ingest/otlp
+    - OTEL_EXPORTER_OTLP_ENDPOINT=http://aspire:18890
+    - OTEL_SERVICE_NAME=typo3-opentelemetry
+    - OTEL_TRACES_EXPORTER=otlp
+    - OTEL_LOGS_EXPORTER=otlp
+    - OTEL_METRICS_EXPORTER=otlp
+    - TYPO3_CONTEXT=Development
+    - OTEL_PHP_AUTOLOAD_ENABLED=true
 nodejs_version: "24"
 corepack_enable: false
 

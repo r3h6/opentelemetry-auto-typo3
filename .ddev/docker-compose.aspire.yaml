@@ -1,0 +1,19 @@
+services:
+  aspire:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:13.6
+    container_name: ddev-${DDEV_SITENAME}-aspire
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: $DDEV_APPROOT
+    expose:
+      - "18888" # UI
+      - "18889" # OTLP/gRPC
+      - "18890" # OTLP/HTTP
+    environment:
+      - VIRTUAL_HOST=$DDEV_HOSTNAME
+      - HTTP_EXPOSE=18887:18888
+      - HTTPS_EXPOSE=18888:18888
+      # No login for the UI and no API key for OTLP: local development only
+      - DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS=true
+      # The UI is served behind ddev-router, which terminates HTTPS
+      - ASPIRE_DASHBOARD_FORWARDEDHEADERS_ENABLED=true
