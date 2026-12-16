@@ -4,3 +4,5 @@
 /phar-composer
 /config
 *.cache
+.ddev/**/*assistant-claude*
+.ddev/**/*gitleaks*
