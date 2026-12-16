@@ -26,8 +26,7 @@ class DataHandlerHookTest extends AbstractTestCase
         $subject = self::createStub(DataHandler::class);
         $subject->$method();
 
-        self::assertCount(1, $this->storage);
-        $span = $this->storage->offsetGet(0);
+        $span = $this->getRecordedSpan();
         self::assertSame(get_class($subject) . '::' . $method, $span->getName());
         $this->assertAttributeSubset([
             'code.function' => $method,

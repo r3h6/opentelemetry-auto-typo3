@@ -37,8 +37,7 @@ class CacheHookTest extends AbstractTestCase
         $subject->method('getIdentifier')->willReturn('test-cache');
         $subject->$method(...$arguments);
 
-        self::assertCount(1, $this->storage);
-        $span = $this->storage->offsetGet(0);
+        $span = $this->getRecordedSpan();
         self::assertSame('cache::' . $method, $span->getName());
         $this->assertAttributeSubset([
             'cache.identifier' => 'test-cache',

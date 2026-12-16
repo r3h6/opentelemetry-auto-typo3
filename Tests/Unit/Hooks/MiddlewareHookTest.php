@@ -20,8 +20,7 @@ class MiddlewareHookTest extends AbstractTestCase
             self::createStub(RequestHandlerInterface::class)
         );
 
-        self::assertCount(1, $this->storage);
-        $span = $this->storage->offsetGet(0);
+        $span = $this->getRecordedSpan();
         self::assertSame(get_class($subject) . '::process', $span->getName());
         $this->assertAttributeSubset([
             'code.function' => 'process',

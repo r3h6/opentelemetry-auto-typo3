@@ -78,7 +78,7 @@ class LogWriterTest extends AbstractTestCase
         (new OtelWriter())->writeLog($record);
 
         self::assertCount(1, $storage);
-        $emitted = $storage->offsetGet(0);
+        $emitted = $storage->offsetGet(0) ?? self::fail('No log record was emitted');
         self::assertSame('system.core', $emitted->getInstrumentationScope()->getName());
         self::assertSame(Severity::WARN->value, $emitted->getSeverityNumber());
         self::assertSame(LogLevel::WARNING, $emitted->getSeverityText());

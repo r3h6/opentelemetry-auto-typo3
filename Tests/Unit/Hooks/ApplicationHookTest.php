@@ -16,8 +16,7 @@ class ApplicationHookTest extends AbstractTestCase
         $subject = self::createStub(ApplicationInterface::class);
         $subject->run();
 
-        self::assertCount(1, $this->storage);
-        $span = $this->storage->offsetGet(0);
+        $span = $this->getRecordedSpan();
         self::assertSame(get_class($subject) . '::run', $span->getName());
         self::assertSame(StatusCode::STATUS_UNSET, $span->getStatus()->getCode());
         $this->assertAttributeSubset([
@@ -40,8 +39,7 @@ class ApplicationHookTest extends AbstractTestCase
         }
 
         self::assertSame($exception, $caught);
-        self::assertCount(1, $this->storage);
-        $span = $this->storage->offsetGet(0);
+        $span = $this->getRecordedSpan();
         self::assertSame(StatusCode::STATUS_ERROR, $span->getStatus()->getCode());
         self::assertSame('Application failed', $span->getStatus()->getDescription());
         self::assertCount(1, $span->getEvents());

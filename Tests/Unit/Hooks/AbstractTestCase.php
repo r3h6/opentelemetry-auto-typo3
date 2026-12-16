@@ -6,6 +6,7 @@ namespace R3H6\Opentelemetry\Tests\Unit\Hooks;
 
 use OpenTelemetry\API\Instrumentation\Configurator;
 use OpenTelemetry\Context\ScopeInterface;
+use OpenTelemetry\SDK\Trace\ImmutableSpan;
 use OpenTelemetry\SDK\Trace\SpanExporter\InMemoryExporter;
 use OpenTelemetry\SDK\Trace\SpanProcessor\SimpleSpanProcessor;
 use OpenTelemetry\SDK\Trace\TracerProvider;
@@ -34,6 +35,12 @@ abstract class AbstractTestCase extends UnitTestCase
     public function tearDown(): void
     {
         $this->scope->detach();
+    }
+
+    final protected function getRecordedSpan(): ImmutableSpan
+    {
+        self::assertCount(1, $this->storage);
+        return $this->storage->offsetGet(0) ?? self::fail('No span was recorded');
     }
 
     /**

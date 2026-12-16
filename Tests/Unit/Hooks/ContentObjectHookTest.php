@@ -20,7 +20,7 @@ class ContentObjectHookTest extends AbstractTestCase
         $subject = self::createStub(ContentObjectRenderer::class);
         $subject->method('cObjGetSingle')->willReturn('content');
         $subject->cObjGetSingle('TEXT', ['value' => 'content']);
-        $span = $this->storage->offsetGet(0);
+        $span = $this->getRecordedSpan();
         self::assertSame(get_class($subject) . '::cObjGetSingle', $span->getName());
         $this->assertAttributeSubset($expected, $span->getAttributes()->toArray());
     }
@@ -30,7 +30,7 @@ class ContentObjectHookTest extends AbstractTestCase
     {
         $subject = self::createStub(ContentObjectRenderer::class);
         $subject->cObjGetSingle('TEXT', [], 'lib.example');
-        $span = $this->storage->offsetGet(0);
+        $span = $this->getRecordedSpan();
         $this->assertAttributeSubset(['cObj.key' => 'lib.example'], $span->getAttributes()->toArray());
     }
 }
