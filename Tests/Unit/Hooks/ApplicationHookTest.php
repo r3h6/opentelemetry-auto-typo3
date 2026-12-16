@@ -25,4 +25,31 @@ class ApplicationHookTest extends AbstractTestCase
             'code.namespace' => get_class($subject),
         ], $span->getAttributes()->toArray());
     }
+
+    #[Test]
+    public function exceptionIsRecordedAndRethrown(): void
+    {
+        $exception = new \RuntimeException('Application failed', 1765843200);
+        $subject = self::createStub(ApplicationInterface::class);
+        $subject->method('run')->willThrowException($exception);
+
+        $caught = null;
+        try {
+            $subject->run();
+        } catch (\RuntimeException $caught) {
+        }
+
+        self::assertSame($exception, $caught);
+        self::assertCount(1, $this->storage);
+        $span = $this->storage->offsetGet(0);
+        self::assertSame(StatusCode::STATUS_ERROR, $span->getStatus()->getCode());
+        self::assertSame('Application failed', $span->getStatus()->getDescription());
+        self::assertCount(1, $span->getEvents());
+        $event = $span->getEvents()[0];
+        self::assertSame('exception', $event->getName());
+        $this->assertAttributeSubset([
+            'exception.type' => \RuntimeException::class,
+            'exception.message' => 'Application failed',
+        ], $event->getAttributes()->toArray());
+    }
 }
